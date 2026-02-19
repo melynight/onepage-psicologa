@@ -1,9 +1,21 @@
-AOS.init({
-    duration: 800,
-    easing: 'ease-in-out',
-    once: true,
-    mirror: false
-});
+const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+if (isMobile) {
+    document.querySelectorAll('[data-aos]').forEach(element => {
+        element.removeAttribute('data-aos');
+        element.removeAttribute('data-aos-delay');
+        element.removeAttribute('data-aos-duration');
+        element.removeAttribute('data-aos-easing');
+        element.classList.add('aos-animate');
+    });
+} else {
+    AOS.init({
+        duration: 800,
+        easing: 'ease-in-out',
+        once: true,
+        mirror: false
+    });
+}
 
 window.addEventListener('scroll', function() {
     const navbar = document.querySelector('.navbar');
@@ -141,16 +153,6 @@ function resetButton() {
 
 window.addEventListener('load', function() {
     document.body.classList.add('loaded');
-});
-
-window.addEventListener('scroll', function() {
-    const scrolled = window.pageYOffset;
-    const heroContent = document.querySelector('.hero-content');
-    
-    if (heroContent && scrolled < window.innerHeight) {
-        heroContent.style.transform = `translateY(${scrolled * 0.5}px)`;
-        heroContent.style.opacity = 1 - (scrolled / 500);
-    }
 });
 
 if ('IntersectionObserver' in window) {
