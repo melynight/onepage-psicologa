@@ -96,14 +96,16 @@ img {
     position: relative;
     border-radius: 999px;
     background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+    transition: var(--transition);
 }
 
 .custom-toggler-icon::before,
 .custom-toggler-icon::after {
     content: '';
     position: absolute;
-    left: 0;
+    left: 50%;
     height: 3px;
+    transform: translateX(-50%);
     border-radius: 999px;
 }
 
@@ -117,6 +119,25 @@ img {
     top: 8px;
     width: 30px;
     background: linear-gradient(90deg, var(--secondary-color), var(--primary-color));
+}
+
+.custom-toggler-icon::before,
+.custom-toggler-icon::after {
+    transition: var(--transition);
+}
+
+.custom-toggler[aria-expanded="true"] .custom-toggler-icon {
+    background: transparent;
+}
+
+.custom-toggler[aria-expanded="true"] .custom-toggler-icon::before {
+    top: 0;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.custom-toggler[aria-expanded="true"] .custom-toggler-icon::after {
+    top: 0;
+    transform: translateX(-50%) rotate(-45deg);
 }
 
 .navbar.scrolled {
@@ -147,8 +168,8 @@ img {
     font-weight: 500;
     color: var(--accent-color);
     position: absolute;
-    left: 50;
-    transform: none;
+    left: 50%;
+    transform: translateX(-50%);
 }
 
 @media (max-width: 991px) {
@@ -161,6 +182,10 @@ img {
         text-align: left;
         white-space: nowrap;
     }
+
+    .navbar.menu-open .brand-name {
+        display: none !important;
+    }
     
     .navbar-toggler {
         order: 2;
@@ -171,6 +196,46 @@ img {
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
+    }
+
+    .navbar-collapse {
+        flex-basis: 100%;
+        width: 100%;
+        margin-top: 0.75rem;
+        padding: 0.75rem;
+        background-color: var(--white);
+        border-radius: 12px;
+        border: 1px solid rgba(107, 154, 196, 0.15);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .navbar-collapse.show {
+        animation: fadeInDown 0.25s ease;
+    }
+
+    .navbar-nav {
+        width: 100%;
+        align-items: stretch;
+    }
+
+    .nav-link {
+        margin: 0;
+        text-align: center;
+        padding: 0.7rem 0.85rem !important;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .navbar-nav .nav-item + .nav-item {
+        border-top: 1px solid rgba(107, 154, 196, 0.12);
+    }
+
+    .btn-contacto {
+        display: block;
+        width: 100%;
+        margin-top: 0.5rem;
     }
 }
 
@@ -846,6 +911,9 @@ section {
 
     .brand-name {
         font-size: 1.3rem;
+        max-width: calc(100% - 68px);
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .hero-banner {

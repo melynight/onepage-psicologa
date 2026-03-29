@@ -28,6 +28,19 @@ window.addEventListener('scroll', function() {
     }
 });
 
+const navbarElement = document.querySelector('.navbar');
+const navbarCollapseElement = document.getElementById('navbarNav');
+
+if (navbarElement && navbarCollapseElement) {
+    navbarCollapseElement.addEventListener('show.bs.collapse', function() {
+        navbarElement.classList.add('menu-open');
+    });
+
+    navbarCollapseElement.addEventListener('hidden.bs.collapse', function() {
+        navbarElement.classList.remove('menu-open');
+    });
+}
+
 
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
